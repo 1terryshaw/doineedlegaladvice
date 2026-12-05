@@ -47,8 +47,11 @@ export function ukPageMetadata(opts: {
 }
 
 /** Home -> UK -> ...crumbs. Each crumb is { name, path } where path is site-relative. */
-export function ukBreadcrumbSchema(crumbs: Array<{ name: string; path: string }>) {
-  const base = [{ name: "Home", path: "/" }, { name: "UK Solicitors", path: "/uk" }];
+export function ukBreadcrumbSchema(
+  crumbs: Array<{ name: string; path: string }>,
+  sectionLabel?: string
+) {
+  const base = [{ name: "Home", path: "/" }, { name: sectionLabel ?? "UK Solicitors", path: "/uk" }];
   const all = [...base, ...crumbs];
   return {
     "@context": "https://schema.org",

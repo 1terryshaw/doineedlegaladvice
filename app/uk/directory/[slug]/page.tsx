@@ -10,6 +10,7 @@ import {
 } from "@/lib/uk-solicitors";
 import { ukBreadcrumbSchema, ukFirmSchema, ukPageMetadata } from "@/lib/uk-seo";
 import RegulatorBadge from "@/components/uk/RegulatorBadge";
+import { getUkListingOverride } from "@/lib/uk-listing-overrides";
 
 // ISR (2026-08-24, K32 /uk ISR pilot): these /uk pages are public Companies House
 // directory data with NO per-request dependency (no cookies/headers/searchParams).
@@ -54,6 +55,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const firm = await getUkFirm(slug);
   if (!firm) return { title: "Listing Not Found" };
+  const override = firm.is_claimed ? getUkListingOverride(firm.id) : null;
+  if (override) {
+    return ukPageMetadata({
+      title: `${firm.business_name} | ${override.categoryLabel} | DoINeedLegalAdvice`,
+      description: override.description,
+      path: `/uk/directory/${slug}`,
+    });
+  }
   const where = [firm.town, firm.county].filter(Boolean).join(", ");
   return ukPageMetadata({
     title: `${firm.business_name} | Solicitors | DoINeedLegalAdvice`,
@@ -69,6 +78,7 @@ export default async function UkFirmPage({ params }: Props) {
   const firm = await getUkFirm(slug);
   if (!firm) notFound();
 
+  const override = firm.is_claimed ? getUkListingOverride(firm.id) : null;
   const countySlug = firm.county ? ukSlugify(firm.county) : null;
   const townSlug = firm.town ? ukSlugify(firm.town) : null;
 
@@ -100,14 +110,18 @@ export default async function UkFirmPage({ params }: Props) {
             ukBreadcrumbSchema([
               ...crumbs,
               { name: firm.business_name, path: `/uk/directory/${slug}` },
-            ])
+            ], override?.categoryLabel)
           ),
         }}
       />
 
       <div className="max-w-5xl mx-auto px-4 py-12">
         <nav className="text-sm text-gray-500 mb-6" aria-label="Breadcrumb">
-          <Link href="/uk" className="hover:underline">UK Solicitors</Link>
+          {override ? (
+            <span>{override.categoryLabel}</span>
+          ) : (
+            <Link href="/uk" className="hover:underline">UK Solicitors</Link>
+          )}
           {firm.county && countySlug && (
             <>
               <span className="mx-2">/</span>
@@ -163,7 +177,9 @@ export default async function UkFirmPage({ params }: Props) {
             <div className="bg-gray-100 rounded-xl p-8 text-center mb-8">
               <span className="text-4xl">⚖️</span>
               <p className="text-gray-400 text-sm mt-2">
-                {firm.business_name} — solicitor firm in {firm.town || firm.county || "the UK"}.
+                {override
+                  ? override.description
+                  : `${firm.business_name} — solicitor firm in ${firm.town || firm.county || "the UK"}.`}
               </p>
             </div>
 
