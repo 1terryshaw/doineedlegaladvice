@@ -83,6 +83,21 @@ export default async function HomePage() {
             </span>
           </div>
       </section>
+
+      {/* Universal lead-magnet slot (Form Killer contract, ratified Dec 6, 2026).
+          Router property: slot only, no magnet mounted (per Terry's ruling) —
+          renders the house CTA so Form Killer v1 can drop in later. */}
+      <section data-slot="lead-magnet" className="py-12 px-4 bg-gray-50 border-t">
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="text-2xl font-bold text-gray-900 mb-3">Looking for a lawyer?</h2>
+          <p className="text-gray-600 mb-6">Compare local lawyers and law firms, read their reviews, and contact the ones that fit your matter.</p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <a href="/directory" className="px-6 py-3 text-white rounded-lg font-semibold hover:opacity-90 transition-opacity" style={{ backgroundColor: "#0f4c75" }}>Find a Lawyer — Get Quotes</a>
+            <a href="/guides" className="px-6 py-3 bg-white border border-gray-300 text-gray-700 rounded-lg font-semibold hover:opacity-80 transition-colors">See Legal Guides</a>
+          </div>
+        </div>
+      </section>
+
       {/* SECTION 2: Search the Directory — single geographic entry point (TDL #800) */}
 
       {/* Search */}
