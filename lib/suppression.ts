@@ -6,8 +6,9 @@
 // *_listings.outreach_unsubscribed mirror (that is a downstream copy). Decision (a),
 // TDL #472 sign-off 2026-06-02.
 //
-// Used only to gate the claim-CTA pitch (a CEM). A suppressed destination still
-// receives the lead forward — it just never carries the pitch.
+// isSuppressed gates the claim-CTA pitch (a CEM). suppressEmail records an
+// unsubscribe. A suppressed destination still receives the lead forward. It just
+// never carries the pitch.
 
 import { supabaseAdmin } from "@/lib/supabase";
 
@@ -15,7 +16,7 @@ import { supabaseAdmin } from "@/lib/supabase";
  * True if this address is on the empire suppression list.
  * Fail-closed: on any query error/exception we return TRUE (treat as suppressed) so
  * an infra blip can never cause a non-consensual CEM. The caller gates ONLY the CTA
- * on this, never the lead itself — so fail-closed costs at most one un-pitched lead.
+ * on this, never the lead itself, so fail-closed costs at most one un-pitched lead.
  */
 export async function isSuppressed(email?: string | null): Promise<boolean> {
   if (!email) return false;
@@ -40,9 +41,12 @@ export async function isSuppressed(email?: string | null): Promise<boolean> {
 }
 
 /**
- * Add an address to the central suppression list (the unsubscribe target for
- * claim-pitch CEMs). Idempotent: email_normalized is UNIQUE, so a re-submit is a
- * no-op. `reason` and `source` are NOT NULL on the table.
+ * Add an address to the central suppression list. Idempotent upsert: email_normalized
+ * is a generated unique column (lower(trim(email))), so a repeat submit does not
+ * create a second row and does not change the existing reason. `reason` and `source`
+ * are NOT NULL on the table.
+ *
+ * ok is true only when a row for this address is actually present afterward.
  */
 export async function suppressEmail(
   email: string,
@@ -53,11 +57,26 @@ export async function suppressEmail(
   if (!clean) return { ok: false, error: "empty_email" };
   const { error } = await supabaseAdmin
     .from("email_suppressions")
-    .insert({ email: clean, reason, source });
+    .upsert(
+      { email: clean, reason, source },
+      { onConflict: "email_normalized", ignoreDuplicates: true },
+    );
   // Unique-violation = already suppressed = success (idempotent).
   if (error && !/duplicate key|already exists|unique|23505/i.test(error.message)) {
     console.error("suppressEmail error:", error.message);
     return { ok: false, error: error.message };
+  }
+  const norm = clean.toLowerCase();
+  const { data, error: readError } = await supabaseAdmin
+    .from("email_suppressions")
+    .select("email_normalized")
+    .eq("email_normalized", norm)
+    .limit(1)
+    .maybeSingle();
+  if (readError || !data) {
+    const detail = readError?.message ?? "not_written";
+    console.error("suppressEmail confirm error:", detail);
+    return { ok: false, error: detail };
   }
   return { ok: true };
 }
