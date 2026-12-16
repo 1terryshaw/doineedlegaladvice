@@ -37,7 +37,7 @@ export default function ListingCard({ listing }: { listing: Listing }) {
           background: `linear-gradient(to right, ${verticalConfig.primaryColor}, transparent)`,
         }}
       />
-      <Link
+      <Link prefetch={false}
         href={`/directory/${listing.slug}`}
         className="absolute inset-0 z-0"
         aria-label={listing.name}

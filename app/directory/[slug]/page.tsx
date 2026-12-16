@@ -317,7 +317,7 @@ export default async function ListingPage({ params }: Props) {
         <div className="mb-6">
           <LegalDisclaimer />
         </div>
-        <Link href="/directory" className="text-sm text-gray-500 hover:text-gray-700 mb-6 inline-block">
+        <Link prefetch={false} href="/directory" className="text-sm text-gray-500 hover:text-gray-700 mb-6 inline-block">
           &larr; Back to directory
         </Link>
 

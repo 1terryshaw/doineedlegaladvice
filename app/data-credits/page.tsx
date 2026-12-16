@@ -98,7 +98,7 @@ export default function DataCreditsPage() {
                   {s.authority}
                 </a>
               ) : s.source_url ? (
-                <Link href={s.source_url} className="underline">
+                <Link prefetch={false} href={s.source_url} className="underline">
                   {s.authority}
                 </Link>
               ) : (
@@ -158,7 +158,7 @@ export default function DataCreditsPage() {
 
       <p className="text-xs text-gray-500 mt-10">
         Source manifest: <code>data-sources.json</code> in {dataSourcesRepo}. Spotted something
-        wrong? <Link href="/claim" rel="nofollow" className="underline">Tell us</Link>.
+        wrong? <Link prefetch={false} href="/claim" rel="nofollow" className="underline">Tell us</Link>.
       </p>
     </main>
   );

@@ -46,7 +46,7 @@ export default function CanadaPage() {
         <ul className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {hubs.map((p) => (
             <li key={p.code}>
-              <Link href={`/${p.code.toLowerCase()}`} className="block p-4 border rounded-lg bg-white hover:bg-gray-50 text-center font-medium">
+              <Link prefetch={false} href={`/${p.code.toLowerCase()}`} className="block p-4 border rounded-lg bg-white hover:bg-gray-50 text-center font-medium">
                 {p.name}
               </Link>
             </li>
@@ -57,12 +57,12 @@ export default function CanadaPage() {
       <section className="text-sm text-gray-600 space-y-2">
         <p>
           Lawyers: if you have a listing, you can claim or manage it from its page, or{" "}
-          <Link href="/owner/login" className="underline">sign in to your owner dashboard</Link> with the same email
+          <Link prefetch={false} href="/owner/login" className="underline">sign in to your owner dashboard</Link> with the same email
           you used on FreeLawyerAdvice.ca.
         </p>
         <p>
-          <Link href="/privacy" className="underline">Privacy Policy</Link> (including information for visitors in Canada)
-          &middot; <Link href="/terms" className="underline">Terms</Link>
+          <Link prefetch={false} href="/privacy" className="underline">Privacy Policy</Link> (including information for visitors in Canada)
+          &middot; <Link prefetch={false} href="/terms" className="underline">Terms</Link>
         </p>
       </section>
     </div>

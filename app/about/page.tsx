@@ -64,8 +64,8 @@ export default function AboutPage() {
           {" "}covers nonprofits and legal aid.
         </p>
         <p>
-          See our <Link href="/terms" className="underline">Terms</Link> and{" "}
-          <Link href="/privacy" className="underline">Privacy Policy</Link>.
+          See our <Link prefetch={false} href="/terms" className="underline">Terms</Link> and{" "}
+          <Link prefetch={false} href="/privacy" className="underline">Privacy Policy</Link>.
         </p>
       </section>
     </div>

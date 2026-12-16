@@ -21,7 +21,7 @@ export default function NearYouRow({ cities, regionSlugMap }: Props) {
         {cities.map((city) => {
           const regionSlug = regionSlugMap[city.province] || city.province;
           return (
-            <Link
+            <Link prefetch={false}
               key={`${city.province}:${city.slug}`}
               href={`/${regionSlug}/${city.slug}`}
               className="px-3 py-1.5 bg-blue-100 hover:bg-blue-200 rounded-full text-sm text-blue-800 font-medium transition-colors"

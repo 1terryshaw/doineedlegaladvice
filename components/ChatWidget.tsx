@@ -118,7 +118,7 @@ export default function ChatWidget({ inline = false }: ChatWidgetProps) {
               </div>
               {route && (
                 <div className="flex justify-start mt-2">
-                  <Link
+                  <Link prefetch={false}
                     href={`/directory?type=${route.slug}`}
                     className="inline-flex items-center gap-1 px-4 py-2 rounded-lg text-white text-sm font-medium hover:opacity-90 transition-opacity"
                     style={{ backgroundColor: verticalConfig.ctaColor }}

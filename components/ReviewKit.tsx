@@ -76,7 +76,7 @@ export default function ReviewKit({ kit, slug }: { kit: ReviewKitData; slug: str
       <p className="text-sm text-gray-600 mt-1">
         Send this link, or show the QR code, to customers after a job. It opens Google&apos;s review form for your
         business.{" "}
-        <Link href={GUIDE_PATHS.reviews} data-review-kit-guide className="font-medium underline" style={{ color: vc.primaryColor }}>
+        <Link prefetch={false} href={GUIDE_PATHS.reviews} data-review-kit-guide className="font-medium underline" style={{ color: vc.primaryColor }}>
           How to get more reviews
         </Link>
       </p>

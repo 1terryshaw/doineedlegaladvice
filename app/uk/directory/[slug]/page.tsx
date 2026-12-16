@@ -120,19 +120,19 @@ export default async function UkFirmPage({ params }: Props) {
           {override ? (
             <span>{override.categoryLabel}</span>
           ) : (
-            <Link href="/uk" className="hover:underline">UK Solicitors</Link>
+            <Link prefetch={false} href="/uk" className="hover:underline">UK Solicitors</Link>
           )}
           {firm.county && countySlug && (
             <>
               <span className="mx-2">/</span>
-              <Link href={`/uk/${countySlug}`} className="hover:underline">{firm.county}</Link>
+              <Link prefetch={false} href={`/uk/${countySlug}`} className="hover:underline">{firm.county}</Link>
             </>
           )}
           {firm.town && (
             <>
               <span className="mx-2">/</span>
               {townHubExists && countySlug && townSlug ? (
-                <Link href={`/uk/${countySlug}/${townSlug}`} className="hover:underline">
+                <Link prefetch={false} href={`/uk/${countySlug}/${townSlug}`} className="hover:underline">
                   {firm.town}
                 </Link>
               ) : (
@@ -205,7 +205,7 @@ export default async function UkFirmPage({ params }: Props) {
                 <p className="text-sm text-gray-600 mt-1">
                   Claim this listing to confirm your ownership and manage your details.
                 </p>
-                <Link
+                <Link prefetch={false}
                   href={`/uk/claim/${slug}`} rel="nofollow"
                   className="inline-block mt-3 px-4 py-2 rounded-lg text-white text-sm font-medium"
                   style={{ backgroundColor: verticalConfig.primaryColor }}

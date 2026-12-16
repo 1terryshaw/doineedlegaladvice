@@ -85,9 +85,9 @@ export default async function UkRegionPage({ params }: Props) {
       />
 
       <nav className="text-sm text-gray-500 mb-4" aria-label="Breadcrumb">
-        <Link href="/" className="hover:underline">Home</Link>
+        <Link prefetch={false} href="/" className="hover:underline">Home</Link>
         <span className="mx-2">/</span>
-        <Link href="/uk" className="hover:underline">UK Solicitors</Link>
+        <Link prefetch={false} href="/uk" className="hover:underline">UK Solicitors</Link>
         <span className="mx-2">/</span>
         <span className="text-gray-700">{regionData.region}</span>
       </nav>
@@ -110,7 +110,7 @@ export default async function UkRegionPage({ params }: Props) {
           <h2 className="text-xl font-semibold mb-3 text-gray-900">Browse by county</h2>
           <div className="flex flex-wrap gap-2">
             {counties.map((c) => (
-              <Link
+              <Link prefetch={false}
                 key={c.county_slug}
                 href={`/uk/${c.county_slug}`}
                 className="inline-flex items-center gap-2 border rounded-full px-4 py-1.5 text-sm bg-white hover:shadow-md hover:border-gray-300 transition-all"

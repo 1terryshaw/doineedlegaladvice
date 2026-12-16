@@ -213,7 +213,7 @@ export default function OwnerDashboard({ listing, reviewSlot, healthSlot, nextSt
               <li key={i}>✓ {f}</li>
             ))}
           </ul>
-          <Link
+          <Link prefetch={false}
             href={`/directory/${listing.slug}?upgrade=true`}
             className="inline-block mt-4 px-5 py-2.5 rounded-lg text-white text-sm font-semibold"
             style={{ backgroundColor: CTA_COLOR }}
@@ -248,7 +248,7 @@ export default function OwnerDashboard({ listing, reviewSlot, healthSlot, nextSt
                 No contract. Cancel anytime.</p>
             </div>
           </div>
-          <Link
+          <Link prefetch={false}
             href={`/directory/${listing.slug}?upgrade=true`}
             className="inline-block mt-4 px-5 py-2.5 rounded-lg text-white text-sm font-semibold"
             style={{ backgroundColor: CTA_COLOR }}
@@ -441,7 +441,7 @@ export default function OwnerDashboard({ listing, reviewSlot, healthSlot, nextSt
             <div><dt className="text-gray-500">Email</dt><dd>{listing.email || "Not set"}</dd></div>
             <div><dt className="text-gray-500">Website</dt><dd>{listing.website || "Not set"}</dd></div>
           </dl>
-          <Link
+          <Link prefetch={false}
             href={`/owner/${listing.slug}/edit`}
             className="inline-block mt-4 px-4 py-2 rounded-lg text-white text-sm font-medium"
             style={{ backgroundColor: verticalConfig.primaryColor }}
@@ -483,7 +483,7 @@ export default function OwnerDashboard({ listing, reviewSlot, healthSlot, nextSt
               </form>
             </div>
           ) : !nextTier && getTierDisplayName(tier) === "Free" ? null : (
-            <Link
+            <Link prefetch={false}
               href={nextTier === "leads_plus" && hostOffer?.leadsPlusHref ? hostOffer.leadsPlusHref : `/directory/${listing.slug}?upgrade=true`}
               className="inline-block mt-4 text-sm font-medium hover:underline"
               style={{ color: verticalConfig.primaryColor }}
@@ -519,7 +519,7 @@ export default function OwnerDashboard({ listing, reviewSlot, healthSlot, nextSt
       {/* Public listing link */}
       <div className="border rounded-lg p-6">
         <h3 className="font-semibold mb-2">Public listing</h3>
-        <Link
+        <Link prefetch={false}
           href={`/directory/${listing.slug}`}
           className="text-sm hover:underline"
           style={{ color: verticalConfig.primaryColor }}

@@ -28,7 +28,7 @@ export default async function UkClaimPage({ params }: Props) {
         <p className="text-gray-600">
           This listing has already been claimed and verified by its owner.
         </p>
-        <Link
+        <Link prefetch={false}
           href={`/uk/directory/${slug}`}
           className="inline-block mt-6 text-sm text-gray-500 hover:underline"
         >
@@ -42,7 +42,7 @@ export default async function UkClaimPage({ params }: Props) {
     <div className="max-w-md mx-auto px-4 py-16">
       <UkClaimForm slug={firm.id} firmName={firm.business_name} />
       <div className="mt-6 text-center">
-        <Link
+        <Link prefetch={false}
           href={`/uk/directory/${slug}`}
           className="text-sm text-gray-500 hover:underline"
         >
