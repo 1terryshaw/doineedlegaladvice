@@ -22,7 +22,7 @@ export default function NextStepCard({ step }: { step: NextStep }) {
       <h2 id="next-step-heading" className="text-lg sm:text-xl font-bold mt-1">{step.title}</h2>
       <p className="text-sm text-gray-600 mt-1">{step.body}</p>
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <Link
+        <Link prefetch={false}
           href={step.cta.href}
           data-next-step-cta
           className="inline-block text-center px-5 py-2.5 rounded-lg text-white text-sm font-semibold"
@@ -31,7 +31,7 @@ export default function NextStepCard({ step }: { step: NextStep }) {
           {step.cta.label} →
         </Link>
         {step.guide && (
-          <Link
+          <Link prefetch={false}
             href={step.guide.href}
             data-next-step-guide
             className="text-sm font-medium underline text-center sm:text-left"

@@ -29,7 +29,7 @@ export default function UkPrivacyPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-12">
       <nav className="text-sm text-gray-500 mb-4" aria-label="Breadcrumb">
-        <Link href="/uk" className="hover:underline">UK Solicitors</Link>
+        <Link prefetch={false} href="/uk" className="hover:underline">UK Solicitors</Link>
         <span className="mx-2">/</span>
         <span className="text-gray-700">Privacy &amp; Marketing</span>
       </nav>
@@ -113,7 +113,7 @@ export default function UkPrivacyPage() {
       </Section>
 
       <p className="mt-10 text-sm">
-        <Link href="/uk" className="text-teal-700 hover:underline">← Back to UK Solicitors</Link>
+        <Link prefetch={false} href="/uk" className="text-teal-700 hover:underline">← Back to UK Solicitors</Link>
       </p>
     </div>
   );

@@ -74,7 +74,7 @@ export default function ClaimOrAddHub() {
             </div>
             <button type="submit" className="min-h-11 w-full rounded-lg px-5 py-2.5 font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2" style={{ backgroundColor: verticalConfig.primaryColor }}>Search listings</button>
           </form>
-          <Link href="/directory" onClick={() => selectRoute("existing_listing_route_selected")} className="mt-4 inline-flex min-h-11 items-center font-semibold underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700">Browse the full directory <span aria-hidden="true" className="ml-1">→</span></Link>
+          <Link prefetch={false} href="/directory" onClick={() => selectRoute("existing_listing_route_selected")} className="mt-4 inline-flex min-h-11 items-center font-semibold underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700">Browse the full directory <span aria-hidden="true" className="ml-1">→</span></Link>
           <details className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4" onToggle={(event) => { if ((event.currentTarget as HTMLDetailsElement).open) emitEvent({ surface: "directory", event_type: "started", payload: { feature: "claim_add_hub", action: "gbp_helper_opened" } }); }}>
             <summary className="cursor-pointer font-semibold text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700">Need help finding your business?</summary>
             <div className="mt-4 space-y-3 text-sm leading-6 text-slate-600">
@@ -106,7 +106,7 @@ export default function ClaimOrAddHub() {
             the OFF state of this component is byte-identical to the pre-change golden.
           */}
           <p className="mt-3 leading-7 text-slate-600">Add your business to the directory as a self-submitted listing. We do not verify self-submitted listings, and they are not a licensed-attorney credential.</p>
-          <Link href="/list-your-business" onClick={() => { selectRoute("missing_business_route_selected"); emitEvent({ surface: "directory", event_type: "listing_clicked", payload: { feature: "claim_add_hub", action: "add_business_cta_clicked" } }); }} className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-lg px-5 py-3 font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2" style={{ backgroundColor: verticalConfig.primaryColor }}>Add Your Business</Link>
+          <Link prefetch={false} href="/list-your-business" onClick={() => { selectRoute("missing_business_route_selected"); emitEvent({ surface: "directory", event_type: "listing_clicked", payload: { feature: "claim_add_hub", action: "add_business_cta_clicked" } }); }} className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-lg px-5 py-3 font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2" style={{ backgroundColor: verticalConfig.primaryColor }}>Add Your Business</Link>
           <p className="mt-3 text-sm text-slate-500">Self-submitted listings are not indexed by search engines and show no rating or badge.</p>
         </section>
         )}

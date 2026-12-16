@@ -26,7 +26,7 @@ export default function ListingOwnerClaimCard({ listingSlug, businessName, revie
         <summary className="cursor-pointer rounded text-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Confirm your Google profile</summary>
         <PublicGbpClaimSidecar listingSlug={listingSlug} listingName={businessName} address={address} listingClaimed={false} />
       </details>
-      <Link href={`/claim/${listingSlug}`} rel="nofollow" className="flex min-h-12 w-full items-center justify-center rounded-lg bg-white px-4 py-3 text-center text-sm font-bold text-emerald-950 transition hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-emerald-950">
+      <Link prefetch={false} href={`/claim/${listingSlug}`} rel="nofollow" className="flex min-h-12 w-full items-center justify-center rounded-lg bg-white px-4 py-3 text-center text-sm font-bold text-emerald-950 transition hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-emerald-950">
         Claim This Listing Free
       </Link>
     </section>

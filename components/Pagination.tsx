@@ -68,7 +68,7 @@ export default function Pagination({
       className="mt-10 flex flex-wrap items-center justify-center gap-2"
     >
       {showPrev ? (
-        <Link rel="prev" href={hrefFor(basePath, params, cur - 1)} className={linkClass}>
+        <Link prefetch={false} rel="prev" href={hrefFor(basePath, params, cur - 1)} className={linkClass}>
           ← Prev
         </Link>
       ) : (
@@ -86,7 +86,7 @@ export default function Pagination({
               {p}
             </span>
           ) : (
-            <Link key={p} href={hrefFor(basePath, params, p)} className={linkClass}>
+            <Link prefetch={false} key={p} href={hrefFor(basePath, params, p)} className={linkClass}>
               {p}
             </Link>
           )
@@ -97,7 +97,7 @@ export default function Pagination({
       )}
 
       {showNext ? (
-        <Link rel="next" href={hrefFor(basePath, params, cur + 1)} className={linkClass}>
+        <Link prefetch={false} rel="next" href={hrefFor(basePath, params, cur + 1)} className={linkClass}>
           Next →
         </Link>
       ) : (

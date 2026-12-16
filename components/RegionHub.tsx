@@ -33,7 +33,7 @@ export default function RegionHub({ sections }: { sections: HubSection[] }) {
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {section.regions.map((r) => (
-              <Link
+              <Link prefetch={false}
                 key={`${section.country}-${r.slug}`}
                 href={section.hrefPrefix ? `${section.hrefPrefix}/${r.slug}` : `/${r.slug}`}
                 className="flex items-center justify-between gap-3 px-4 py-3 rounded-lg border border-gray-200 bg-white hover:border-blue-400 hover:bg-blue-50 transition-colors"

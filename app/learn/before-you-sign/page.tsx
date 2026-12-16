@@ -119,7 +119,7 @@ export default async function BeforeYouSignPage({
         {JURISDICTION_TABS.map((tab) => {
           const current = tab.id === jurisdiction;
           return (
-            <Link
+            <Link prefetch={false}
               key={tab.id}
               href={checklistHref(tab.id, from)}
               aria-current={current ? "page" : undefined}

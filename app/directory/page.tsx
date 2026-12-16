@@ -180,7 +180,7 @@ export default async function DirectoryPage({
 
       <div className="flex flex-wrap gap-2 mb-6">
         {q && (
-          <Link
+          <Link prefetch={false}
             href={`/directory?${new URLSearchParams({ ...(listingType ? { listing_type: listingType } : {}), ...(region ? { region } : {}) }).toString()}`}
             className="inline-flex items-center gap-1 px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm hover:bg-green-200"
           >
@@ -188,7 +188,7 @@ export default async function DirectoryPage({
           </Link>
         )}
         {typeName && (
-          <Link
+          <Link prefetch={false}
             href={`/directory?${new URLSearchParams({ ...(q ? { q } : {}), ...(region ? { region } : {}) }).toString()}`}
             className="inline-flex items-center gap-1 px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm hover:bg-green-200"
           >
@@ -196,14 +196,14 @@ export default async function DirectoryPage({
           </Link>
         )}
         {regionName && (
-          <Link
+          <Link prefetch={false}
             href={`/directory?${new URLSearchParams({ ...(q ? { q } : {}), ...(listingType ? { listing_type: listingType } : {}) }).toString()}`}
             className="inline-flex items-center gap-1 px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm hover:bg-green-200"
           >
             Region: {regionName} <span aria-label="clear">&times;</span>
           </Link>
         )}
-        <Link
+        <Link prefetch={false}
           href="/directory"
           className="inline-flex items-center px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm hover:bg-gray-200"
         >

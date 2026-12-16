@@ -14,7 +14,7 @@ export default function UkListingCard({ firm }: { firm: UkFirm }) {
   const typeLabel = firm.company_type ? TYPE_LABEL[firm.company_type] ?? null : null;
 
   return (
-    <Link
+    <Link prefetch={false}
       href={`/uk/directory/${slug}`}
       className="block border rounded-xl p-6 hover:translate-y-[-4px] hover:shadow-lg transition-all duration-200 bg-white overflow-hidden relative"
     >

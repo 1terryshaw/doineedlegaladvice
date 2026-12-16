@@ -44,7 +44,7 @@ export default function BrowseByArea({
         <h2 className="text-3xl md:text-4xl font-bold text-gray-900">Browse by Area</h2>
         <p className="mt-2 text-base text-gray-500">{sub}</p>
         <div className="mt-6">
-          <Link
+          <Link prefetch={false}
             href={href}
             className={`inline-block text-lg font-medium hover:underline transition-colors ${accentTextClass}`}
           >

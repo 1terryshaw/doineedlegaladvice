@@ -94,7 +94,7 @@ export default function AIChatAdvisor() {
 
       <div className="border-t p-4">
         {messageCount >= 3 ? (
-          <Link
+          <Link prefetch={false}
             href="/directory"
             className="block w-full py-3 rounded-lg text-white font-semibold text-center bg-[#1a365d] hover:bg-[#0f2440] transition-colors"
           >
