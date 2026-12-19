@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
   const baseUrl = `https://${verticalConfig.domain}`;
   return {
     rules: [
-      { userAgent: "*", allow: "/" },
+      { userAgent: "*", allow: "/", disallow: "/claim" },
     ],
     // K32 Step 3 batch 1 (2026-08-24): the /uk sitemap index is advertised HERE and only here.
     // It cannot be referenced from /sitemap.xml — that is itself a <sitemapindex>, and the sitemap
