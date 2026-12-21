@@ -15,7 +15,7 @@ interface ShareButtonsProps {
 export default function ShareButtons({ url, title, description, variant = 'full' }: ShareButtonsProps) {
   const [copied, setCopied] = useState(false);
   const pathname = usePathname() ?? '/';
-  // F4 — bind the share target to the page canonical URL. The old
+  // F4 - bind the share target to the page canonical URL. The old
   // `window.location.href` fallback is '' during SSR, so every share link shipped
   // an empty url=/u= on first paint.
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || `https://${verticalConfig.domain}`;
@@ -57,7 +57,7 @@ export default function ShareButtons({ url, title, description, variant = 'full'
 
   const buttons = [
     { label: 'Copy link', icon: <Link2 size={iconSize} />, onClick: handleCopy, showLabel: copied ? 'Copied!' : 'Copy link' },
-    { label: 'Email', icon: <Mail size={iconSize} />, href: `mailto:?subject=${encodedTitle}&body=${encodedDesc}%0A%0A${encodedUrl}` },
+    ...(pathname === '/pricing' ? [] : [{ label: 'Email', icon: <Mail size={iconSize} />, href: `mailto:?subject=${encodedTitle}&body=${encodedDesc}%0A%0A${encodedUrl}` }]),
     { label: 'X', icon: <Send size={iconSize} />, href: `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}` },
     { label: 'Facebook', icon: <Globe size={iconSize} />, href: `https://www.facebook.com/sharer.php?u=${encodedUrl}` },
     { label: 'WhatsApp', icon: <MessageCircle size={iconSize} />, href: `https://wa.me/?text=${encodedTitle}%20${encodedUrl}` },

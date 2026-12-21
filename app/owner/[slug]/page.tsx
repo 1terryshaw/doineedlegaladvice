@@ -99,14 +99,14 @@ export default async function OwnerDashboardPage({ params, searchParams }: Props
     },
   );
 
-  // leads-plus-canary-v1: Leads Plus dashboard mode — listings with leads_plus_enabled + the entitlement only.
+  // leads-plus-canary-v1: Leads Plus dashboard mode - listings with leads_plus_enabled + the entitlement only.
   const lpDash = row.leads_plus_enabled === true && verticalAllowsLeadForms() && hasLeadsPlus(listing)
     ? {
         plan: await getPlanInfo(row.stripe_subscription_id as string | null),
         mode: (row.lead_page_mode === "A" || row.lead_page_mode === "B" ? row.lead_page_mode : null) as "A" | "B" | null,
       }
     : undefined;
-  // leads-plus-claim-continuity-v1: open the chosen checkout — never on the Stripe return, and only a cookie clear when the
+  // leads-plus-claim-continuity-v1: open the chosen checkout - never on the Stripe return, and only a cookie clear when the
   // listing already has Leads Plus (or above). GOAL 4: the confirmation after a Leads Plus checkout (?upgrade=success&kit=1).
   const launch = intent && verticalAllowsLeadForms() && sp.upgrade !== "success" && sp.upgrade !== "cancel" ? intent : null;
   const lpSuccess = sp.upgrade === "success" && sp.kit === "1";
@@ -116,6 +116,17 @@ export default async function OwnerDashboardPage({ params, searchParams }: Props
     <div className="max-w-4xl mx-auto px-4 py-12">
       {launch && <UpgradeIntentLauncher country={listing.country} listingSlug={listing.slug} mode={launch.mode} skip={hasLeadsPlus(listing)} />}
       {lpSuccess && <UpgradeSuccessNotice plan={successPlan} />}
+      <section className="border rounded-lg p-6 mb-6 bg-white">
+        <h2 className="text-lg font-semibold">New owner dashboard</h2>
+        <p className="text-sm text-gray-600 mt-1">
+          Manage your listing, plan and tools in the new central dashboard. This dashboard stays here as a backup.
+        </p>
+        <form action="/api/owner-central-redirect" method="POST" className="mt-3">
+          <button type="submit" className="inline-block rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white">
+            Open the new dashboard
+          </button>
+        </form>
+      </section>
       <OwnerDashboard
         listing={listing}
         hostOffer={{ leadsPlus: verticalAllowsLeadForms(), website: TIER_ORDER.some((id) => id.startsWith("website")) }}
