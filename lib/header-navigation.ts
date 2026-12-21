@@ -82,6 +82,18 @@ export function headerNavigation(
   ownerDisplay: OwnerDisplayState,
   pathname = "",
 ): HeaderNavigationState {
+  if (isPath(pathname, "/uk", true)) {
+    return {
+      items: [
+        { href: "/uk", label: "UK Directory", active: pathname === "/uk" },
+        { href: "/uk/pricing", label: "Pricing", active: pathname === "/uk/pricing" },
+        { href: "/uk/owner", label: "Owner Dashboard", active: isPath(pathname, "/uk/owner", true) },
+        { href: "/uk/claim", label: "Claim Your Listing", primary: true, active: isPath(pathname, "/uk/claim", true) },
+      ],
+      showLogout: false,
+    };
+  }
+
   if (!ownerDisplay.authenticated) {
     return {
       items: withActiveState([

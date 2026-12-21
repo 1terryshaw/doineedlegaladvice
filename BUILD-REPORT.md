@@ -1,38 +1,52 @@
-# Wave 5 | lawyer
+# Wave 11b | solicitor_uk
 
-GitHub `1terryshaw/doineedlegaladvice` | Local branch `feat/wave5-canary-dec21` | December 21, 2026
+`doineedlegaladvice` | `feat/wave11b-canary-dec21` | main base `4210ccf` | December 21, 2026
 
-Fresh GitHub clone from main at `5c785c5`. No equivalent central bridge existed.
+UK pricing, county lookup, owner dashboard and sign-out now use UK paths. A successful UK verification opens a separate HTTP-only session. The dashboard and POST bridge check the published, claimed `uk_solicitors` row by UUID and token, including expiry and revocation. The bridge sends the stored slug and fixed `solicitor_uk` vertical to billing. The US pricing page, dashboard and bridge files are unchanged.
 
 ## Files changed
 
-- `app/api/owner-central-redirect/route.ts` matches barber `a25a630` byte for byte and imports this site's `getAuthFromCookies` and `verifyOwnerAccess`.
-- `app/owner/[slug]/page.tsx` adds the barber POST form above the existing dashboard.
-- `app/pricing/page.tsx` renders the claim-first heading and one table.
-- `components/PricingTable.tsx` uses the barber cards, trial terms and sample request wording for a law practice on www.doineedlegaladvice.com.
-- `components/pizzazz/ShareButtons.tsx` omits the email share link only on `/pricing`.
-- `tests/pricing-gate1.test.ts` ports the three barber tests and adds a rendered pricing page check.
-- `lib/plain-copy.ts` applies the existing checklist punctuation rule to the pricing footer and organization JSON-LD.
-- `BUILD-REPORT.md` records the results.
+- `BUILD-REPORT.md`
+- `app/api/owner-central-redirect-uk/route.ts`
+- `app/api/uk/claim/verify/route.ts`
+- `app/api/uk/owner/logout/route.ts`
+- `app/uk/claim/page.tsx`
+- `app/uk/owner/[[...slug]]/page.tsx`
+- `app/uk/pricing/PricingTable.tsx`
+- `app/uk/pricing/page.tsx`
+- `components/Footer.tsx`
+- `components/LegalDisclaimer.tsx`
+- `components/MarketFooterLink.tsx`
+- `components/OrgJsonLd.tsx`
+- `components/pizzazz/ShareButtons.tsx`
+- `lib/header-navigation.ts`
+- `lib/uk-owner.ts`
+- `tests/uk-market.test.mjs`
 
-## Checks
+## Verification
 
-- `node --import tsx --test tests/*.test.ts tests/*.test.cjs` passed 55/55, including the four pricing tests.
-- `npm run type-check -- --incremental false` passed, including generated route types. `npm run prebuild` passed both client import and data source checks.
-- Local Next GET `/pricing` returned 200. The full HTML contained one pricing grid and exactly three cards. Chromium confirmed the same result at 1280 and 390 pixels without horizontal overflow. The only displayed amounts were Free ($0), Sales Team ($49) and Sales Team + Agentic Growth Engine ($199), plus the matching country prices in the fine print. No legacy plan, additional price, prohibited phrase, email link or long dash appeared.
-- The subheading reads "Start free. Claim your listing, then upgrade from your dashboard when you are ready." All three links read "Claim Your Free Listing" and target `/claim`. Only the two paid cards show "7-day free trial included." Fine print covers CA$49 or CA$199 plus HST in Canada, US$49 or US$199 with no HST in the US, the free claim before dashboard upgrade and the 7-day trial with a card up front.
-- A synthetic owner dashboard returned 200 with one POST form and no owner token in the HTML. Checked 12 synthetic POST cases and GET against local fixtures. GET returned 405. Missing, malformed, mismatched or revoked credentials and lookup failures returned 303 to login. A valid cookie returned 303 to `/api/owner-entry` with the exact vertical, slug and URL-encoded token. No billing redirect was followed.
+| Check | Result |
+| --- | --- |
+| `node --import tsx --test tests/*.test.ts tests/*.test.cjs` | 55/55 passed |
+| `node --test tests/uk-market.test.mjs` | 3/3 passed |
+| `npm run type-check -- --incremental false` | Passed |
+| `npm run prebuild` | Passed |
 
-Expired and unclaimed fixtures also returned to login.
+The local Next.js server returned 200 for `/uk/pricing`. Its full layout showed exactly Free (£0), Sales Team (£49) and Sales Team + Agentic Growth Engine (£199) per month. The specified subheading appeared. All three cards linked to `/uk/claim` with "Claim Your Free Listing". Only the two paid cards showed "7-day free trial included." The fine print covers VAT, claiming before a dashboard upgrade and a card up front. No legacy tiers, other prices, US tax terms, mailto links or long dashes appeared.
 
-## Scope and deviations
+Compared local US `/pricing` renders before and after with the US country header. Removed script, style and link elements and normalised the random loopback origin, including encoded share URLs. Both SHA-256 hashes were `20556f2391ee8f022801a1c241d967acfd901cc933909bdc9e1ab5c613c9965d`.
 
-The shared header and the legal description in the footer and JSON-LD required pricing-specific handling. Other pages retain their existing behavior. Tests used placeholders and loopback fixtures. No project database access, live Stripe calls, push, merge or deployment.
+Loopback fixtures covered all three successful verification statuses, invalid links, sign-out, the token-free dashboard HTML and the encoded 303 to `/api/owner-entry`. Twelve refusal cases stayed on site, including a US cookie, mismatched, expired and revoked credentials, missing slug and lookup errors.
 
-## Production bridge environment
+## Production UK bridge variables
 
 - `BILLING_SERVICE_URL`
-- `BILLING_VERTICAL_SLUG`
 - `NEXT_PUBLIC_BASE_URL`
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `SUPABASE_SERVICE_ROLE_KEY`
+
+## Deviations and limits
+
+The UK claim index leads to the existing listing-specific form through the county directory. Returning owners can reopen the verification link. Verification stopped at the billing redirect. Public listing links and claim verification use the existing UUID. Billing uses the separate row slug. The UK disclaimer and organisation description used long dashes, so their punctuation was corrected.
+
+No project database access, live billing request, email send, push, merge or deployment. The previous build report remains at `4210ccf`.
