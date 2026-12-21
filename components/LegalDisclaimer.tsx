@@ -14,7 +14,7 @@ export default function LegalDisclaimer() {
         </span>
         <p className="text-sm text-amber-800">
           <strong>Disclaimer:</strong> DoINeedLegalAdvice.com provides general legal information only.
-          This is not legal advice and does not create a solicitor–client relationship. Always consult
+          This is not legal advice and does not create a solicitor-client relationship. Always consult
           with a qualified solicitor for advice specific to your situation.
         </p>
       </div>

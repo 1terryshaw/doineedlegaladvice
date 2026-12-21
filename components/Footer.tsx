@@ -1,3 +1,4 @@
+import MarketFooterLink from "@/components/MarketFooterLink";
 import Link from "next/link";
 import verticalConfig from "@/lib/vertical.config";
 import { REGIONS } from "@/lib/constants";
@@ -33,8 +34,8 @@ export default function Footer() {
             <h4 className="text-white font-semibold mb-4">Links</h4>
             <ul className="space-y-2 text-sm">
               <li><Link prefetch={false} href="/directory" className="hover:text-white">Browse Directory</Link></li>
-              <li><Link prefetch={false} href="/pricing" className="hover:text-white">Pricing</Link></li>
-              <li><Link prefetch={false} href="/owner/login" className="hover:text-white">Owner Login</Link></li>
+              <li><MarketFooterLink href="/pricing">Pricing</MarketFooterLink></li>
+              <li><MarketFooterLink href="/owner/login">Owner Login</MarketFooterLink></li>
               <li><Link prefetch={false} href="/terms" className="hover:text-white">Terms of Service</Link></li>
               <li><Link prefetch={false} href="/privacy" className="hover:text-white">Privacy Policy</Link></li>
               <li><Link prefetch={false} href="/data-credits" className="hover:text-white">Data sources</Link></li>

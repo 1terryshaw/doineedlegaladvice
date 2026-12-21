@@ -13,7 +13,7 @@ export default function OrgJsonLd() {
   const schema = organizationSchema() as Record<string, unknown>;
   if (isUK) {
     schema.description =
-      "Find a UK solicitor — matched to the right type of solicitor regulated by the SRA, the Law Society of Scotland, or the Law Society of Northern Ireland.";
+      "Find a UK solicitor matched to the right type of solicitor regulated by the SRA, the Law Society of Scotland, or the Law Society of Northern Ireland.";
   }
   if (typeof schema.description === "string") {
     schema.description = stripEmDashForChecklist(schema.description, pathname);

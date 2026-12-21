@@ -57,7 +57,7 @@ export default function ShareButtons({ url, title, description, variant = 'full'
 
   const buttons = [
     { label: 'Copy link', icon: <Link2 size={iconSize} />, onClick: handleCopy, showLabel: copied ? 'Copied!' : 'Copy link' },
-    ...(pathname === '/pricing' ? [] : [{ label: 'Email', icon: <Mail size={iconSize} />, href: `mailto:?subject=${encodedTitle}&body=${encodedDesc}%0A%0A${encodedUrl}` }]),
+    ...(pathname === '/pricing' || pathname === '/uk/pricing' || pathname === '/uk/pricing/' ? [] : [{ label: 'Email', icon: <Mail size={iconSize} />, href: `mailto:?subject=${encodedTitle}&body=${encodedDesc}%0A%0A${encodedUrl}` }]),
     { label: 'X', icon: <Send size={iconSize} />, href: `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}` },
     { label: 'Facebook', icon: <Globe size={iconSize} />, href: `https://www.facebook.com/sharer.php?u=${encodedUrl}` },
     { label: 'WhatsApp', icon: <MessageCircle size={iconSize} />, href: `https://wa.me/?text=${encodedTitle}%20${encodedUrl}` },
