@@ -70,3 +70,48 @@ test("the pricing route renders just the approved plans and claim links", () => 
     assert.equal(card.includes("7-day free trial included."), index > 0);
   });
 });
+
+test("cards carry the canonical feature lines, extras behind See all features", () => {
+  const free = [
+    '"Claimed" badge - becomes "Reviews verified" once your Google rating loads',
+    "Contact info, hours, services displayed",
+    "Up to 3 photos",
+    "Star rating + Google review count",
+    "Customers call, email or visit you directly (no inquiry form)",
+    "Custom description and service area",
+  ];
+  const sales = [
+    "AI outreach to commercial businesses and associations: 1 researched opportunity a day, drafted for your approval. Nothing is sent without your OK.",
+    "Customer inquiries sent straight to your inbox",
+    "AI-powered outreach: auto-follow-ups to new inquiries",
+    "Customizable email sequences for your prospects",
+    "Monthly performance report delivered to your inbox",
+    "Priority listing placement in search results",
+    "Dedicated onboarding call to get you set up",
+  ];
+  const salesMore = [
+    "Review highlights, a featured badge and a shareable listing link",
+    "Team inbox: assign and track leads across your team",
+    "A funnel with landing pages, built for you - keep your current website",
+  ];
+  const agentic = [
+    "Everything in Sales Team, plus:",
+    "Agentic Growth Engine: AI nurtures every lead automatically",
+    "Smart re-engagement for cold prospects",
+    "Review request automation after job completion",
+    "Monthly growth analysis + recommendations call",
+    "First listing in category search - guaranteed top placement",
+  ];
+  const agenticMore = [
+    "All Sales Team features",
+    "Custom AI persona trained on your business",
+    "Direct integrations: Google Calendar, email, SMS",
+  ];
+  const lists = (key: string) =>
+    (table.match(new RegExp(`^    ${key}: \\[\\n[\\s\\S]*?\\n    \\],`, "gm")) || []).map((block) =>
+      block.split("\n").slice(1, -1).map((line) => line.trim().replace(/^["']|["'],$/g, "")),
+    );
+  assert.deepEqual(lists("features"), [free, sales, agentic]);
+  assert.deepEqual(lists("expandedFeatures"), [salesMore, agenticMore]);
+  assert.equal((table.match(/<summary>See all features<\/summary>/g) || []).length, 1);
+});
