@@ -12,13 +12,12 @@ const CARDS = [
     summary:
       "Claim your listing and get found by local buyers. Customers contact you directly, with zero monthly commitment.",
     features: [
-      "Claimed directory listing",
-      "Get found by local buyers",
-      "Contact info and services displayed",
+      '"Claimed" badge - becomes "Reviews verified" once your Google rating loads',
+      "Contact info, hours, services displayed",
       "Up to 3 photos",
-      "Star rating + review count",
-      "Customers reach you directly",
-      "No monthly commitment",
+      "Star rating + Google review count",
+      "Customers call, email or visit you directly (no inquiry form)",
+      "Custom description and service area",
     ],
     cta: "Claim Your Free Listing",
     href: "/claim",
@@ -32,12 +31,18 @@ const CARDS = [
     summary:
       "A custom website or funnel plus a researched opportunity every day. Outreach automation is available only upon your approval.",
     features: [
-      "Everything in Free",
-      "Custom website or landing page funnel built for your business",
-      "1 researched opportunity every day",
-      "Up to 5 active follow-ups at a time",
-      "Outreach automation available upon your approval",
-      "You review, edit, and approve every send",
+      "AI outreach to commercial businesses and associations: 1 researched opportunity a day, drafted for your approval. Nothing is sent without your OK.",
+      "Customer inquiries sent straight to your inbox",
+      "AI-powered outreach: auto-follow-ups to new inquiries",
+      "Customizable email sequences for your prospects",
+      "Monthly performance report delivered to your inbox",
+      "Priority listing placement in search results",
+      "Dedicated onboarding call to get you set up",
+    ],
+    expandedFeatures: [
+      "Review highlights, a featured badge and a shareable listing link",
+      "Team inbox: assign and track leads across your team",
+      "A funnel with landing pages, built for you - keep your current website",
     ],
     cta: "Claim Your Free Listing",
     href: "/claim",
@@ -51,12 +56,17 @@ const CARDS = [
     summary:
       "Specialized AI agents handle three researched opportunities a day and execute outreach on your behalf, with automation available only upon your approval.",
     features: [
-      "Everything in Sales Team",
-      "Agentic workforce of specialized AI agents",
-      "3 researched opportunities every day",
-      "Executes outreach on your behalf, with automation available upon your approval",
-      "Up to 100 active follow-ups at a time",
-      "Full pipeline visibility and ROI reporting",
+      "Everything in Sales Team, plus:",
+      "Agentic Growth Engine: AI nurtures every lead automatically",
+      "Smart re-engagement for cold prospects",
+      "Review request automation after job completion",
+      "Monthly growth analysis + recommendations call",
+      "First listing in category search - guaranteed top placement",
+    ],
+    expandedFeatures: [
+      "All Sales Team features",
+      "Custom AI persona trained on your business",
+      "Direct integrations: Google Calendar, email, SMS",
     ],
     cta: "Claim Your Free Listing",
     href: "/claim",
@@ -79,6 +89,10 @@ const CSS = `
 .gate1-card ul{list-style:none;padding:22px 0 8px;margin:22px 0 18px;border-top:1px solid #e5e9e5;line-height:1.45;flex:1}
 .gate1-card li{display:flex;gap:10px;align-items:flex-start;margin:11px 0;color:#2f3a33}
 .gate1-check{color:#16803c;font-weight:800;line-height:1.35}
+.gate1-more{margin:-6px 0 20px}
+.gate1-more summary{cursor:pointer;color:#14532d;font-weight:800}
+.gate1-more summary:focus-visible{outline:3px solid #16803c;outline-offset:3px}
+.gate1-card .gate1-more ul{border-top:0;margin:0;padding:4px 0 0}
 .gate1-button{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;font:inherit;font-weight:800;padding:12px 14px;text-align:center;transition:transform 180ms ease-out,box-shadow 180ms ease-out,background-color 180ms ease-out,border-color 180ms ease-out}
 .gate1-button:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(23,33,27,.12)}
 .gate1-button:focus-visible{outline:3px solid #16803c;outline-offset:3px}
@@ -124,6 +138,21 @@ export default function PricingTable() {
                 </li>
               ))}
             </ul>
+            {"expandedFeatures" in card ? (
+              <details className="gate1-more">
+                <summary>See all features</summary>
+                <ul>
+                  {card.expandedFeatures.map((feature) => (
+                    <li key={feature}>
+                      <span className="gate1-check" aria-hidden="true">
+                        &#10003;
+                      </span>
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : null}
             <Link
               prefetch={false}
               className={`gate1-button ${!card.paid ? "gate1-outline" : card.badge ? "gate1-forest" : "gate1-charcoal"}`}
