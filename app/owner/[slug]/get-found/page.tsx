@@ -4,6 +4,7 @@ import { verifyOwnerAccess } from "@/lib/auth";
 import { supabaseAdmin, LISTINGS_TABLE } from "@/lib/supabase";
 import GetFoundStep, { type PendingMatch } from "@/components/GetFoundStep";
 import { buildReviewLink, resolveListingPlaceId } from "@/lib/review-link";
+import { handOffIfCentralOnly } from "@/lib/owner-surface";
 
 // claim-vsl-v1 Part 2 — the post-claim "Get found on Google" step.
 //
@@ -15,6 +16,7 @@ export const dynamic = "force-dynamic";
 
 interface Props {
   params: Promise<{ slug: string }>;
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
 }
 
 export const metadata: Metadata = {
@@ -22,8 +24,11 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function GetFoundPage({ params }: Props) {
+export default async function GetFoundPage({ params, searchParams }: Props) {
   const { slug } = await params;
+  // One Owner Dashboard: retired behind owner_surface_mode; its job is the
+  // central first-run guided sequence.
+  await handOffIfCentralOnly("get-found", (await searchParams) ?? {});
   const result = await verifyOwnerAccess(slug);
   if (!result) redirect("/owner/login");
 
