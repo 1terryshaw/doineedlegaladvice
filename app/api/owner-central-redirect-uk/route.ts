@@ -3,7 +3,17 @@ import { verifyUkOwner } from "@/lib/uk-owner";
 
 export const dynamic = "force-dynamic";
 
+// One Owner Dashboard: GET is the handoff for the retired UK owner page, POST the
+// dashboard button. A top-level link carries the lax session cookie like the US bridge.
+export async function GET() {
+  return ownerEntry();
+}
+
 export async function POST() {
+  return ownerEntry();
+}
+
+async function ownerEntry() {
   const owner = await verifyUkOwner();
   const siteUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
   if (!owner) return NextResponse.redirect(new URL("/uk/owner", siteUrl), 303);

@@ -21,6 +21,7 @@ import { deriveNextStep } from "@/lib/owner-next-step";
 import { addressEditClass, addressEditAllowed } from "@/lib/owner-location-edit";
 import ReviewKit from "@/components/ReviewKit";
 import { buildReviewKit, reviewKitPlaceId } from "@/lib/review-kit";
+import { handOffIfCentralOnly } from "@/lib/owner-surface";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -35,6 +36,11 @@ export const metadata: Metadata = {
 
 export default async function OwnerDashboardPage({ params, searchParams }: Props) {
   const { slug } = await params;
+  // One Owner Dashboard: with owner_surface_mode central_only this page is a
+  // straight handoff into the central dashboard, query string carried. It
+  // renders below only for in_site, or for a central_fallback landing (central
+  // could not take the owner), never as a loop.
+  await handOffIfCentralOnly("dashboard", (await searchParams) ?? {});
   const sp = ((await searchParams) ?? {}) as Record<string, string | string[] | undefined>; // leads-plus-canary-v1: ?kit=1 opens the content kit after checkout
   const saved = (await searchParams).saved === "1"; // owner-journey-friction-fix-v1
   const result = await verifyOwnerAccess(slug);

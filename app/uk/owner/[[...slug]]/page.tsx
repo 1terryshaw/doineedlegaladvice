@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { verifyUkOwner } from "@/lib/uk-owner";
+import { isCentralFallback, ownerSurfaceMode } from "@/lib/owner-surface";
 
 export const dynamic = "force-dynamic";
 export const fetchCache = "force-no-store";
@@ -9,7 +10,10 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function UkOwnerPage({ params }: { params: { slug?: string[] } }) {
+export default async function UkOwnerPage({ params, searchParams }: {
+  params: { slug?: string[] };
+  searchParams?: Record<string, string | string[] | undefined>;
+}) {
   const owner = await verifyUkOwner();
   const [slug, extra] = params.slug ?? [];
   if (extra || (owner && slug && slug !== owner.slug)) notFound();
@@ -24,6 +28,14 @@ export default async function UkOwnerPage({ params }: { params: { slug?: string[
         </Link>
       </div>
     );
+  }
+
+  // One Owner Dashboard: with owner_surface_mode central_only on the UK row, a
+  // signed-in owner goes straight to central. A signed-out visitor keeps the
+  // sign-in note above, and a central_fallback landing renders below, so the
+  // two hosts can never bounce an owner.
+  if (!isCentralFallback(searchParams) && (await ownerSurfaceMode("solicitor_uk")) === "central_only") {
+    redirect("/api/owner-central-redirect-uk");
   }
 
   return (

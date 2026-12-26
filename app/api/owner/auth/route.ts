@@ -4,6 +4,7 @@ import { setAuthCookie, isOwnerTokenExpired } from "@/lib/auth";
 import { logOwnerAuthEvent, recordSessionStart } from "@/lib/owner-events";
 import { isOwnerSessionRevoked } from "@/lib/owner-session-guard";
 import { parseUpgradeIntent, intentQuery, intentLinkSuffix } from "@/lib/upgrade-intent";
+import { centralHandoffPath, ownerSurfaceMode } from "@/lib/owner-surface";
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -50,7 +51,14 @@ export async function GET(request: NextRequest) {
     .update({ owner_last_action_at: new Date().toISOString() })
     .eq("id", listing.id);
 
-  const response = NextResponse.redirect(`${siteUrl}/owner/${slug}${lpIntent ? `?${intentQuery(lpIntent)}` : ""}`);
+  // One Owner Dashboard: with owner_surface_mode central_only a sign-in hands
+  // straight off to the central dashboard (the Leads Plus choice rides as ctx).
+  const centralOnly = (await ownerSurfaceMode()) === "central_only";
+  const response = NextResponse.redirect(
+    centralOnly
+      ? `${siteUrl}${centralHandoffPath("dashboard", lpIntent ? new URLSearchParams(intentQuery(lpIntent)) : null)}`
+      : `${siteUrl}/owner/${slug}${lpIntent ? `?${intentQuery(lpIntent)}` : ""}`,
+  );
   setAuthCookie(response, token, slug);
   return response;
 }
