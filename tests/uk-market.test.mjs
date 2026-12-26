@@ -101,7 +101,7 @@ async function page(path, cookie = "") {
 function checkPrices(html, currency, claim) {
   const cards = [...html.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(m => m[0]);
   assert.deepEqual(cards.map(c => c.match(/<h2[^>]*>(.*?)<\/h2>/)[1]),
-    ["Free", "Sales Team", "Sales Team + Agentic Growth Engine"]);
+    ["Free", "Sales Team", "Sales Team + Agentic Workforce"]);
   assert.deepEqual(cards.map(c => c.match(/class="gate1-price">([^<]+)/)[1]),
     [0, 49, 199].map(price => currency + price));
   for (const card of cards) {

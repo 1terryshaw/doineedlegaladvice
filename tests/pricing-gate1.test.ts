@@ -16,7 +16,7 @@ test("exactly three approved tiers with summaries", () => {
   assert.equal((table.match(/    name: "/g) || []).length, 3);
   for (const s of [
     'name: "Free"', 'price: "$0"', 'name: "Sales Team"', 'price: "$49"',
-    'name: "Sales Team + Agentic Growth Engine"', 'price: "$199"',
+    'name: "Sales Team + Agentic Workforce"', 'price: "$199"',
     "Claim your listing and get found by local buyers.",
     "A custom website or funnel plus a researched opportunity every day.",
     "Specialized AI agents handle three researched opportunities a day",
@@ -62,7 +62,7 @@ test("the pricing route renders just the approved plans and claim links", () => 
   assert.doesNotMatch(html, /mailto:|Leads Plus|Reviews Plus|Opening by request|Prices are USD|Request Access|Ranks &amp; Charters|[\u2013\u2014]/i);
   assert.deepEqual(html.match(/\$[0-9,.]+/g), ["$0", "$49", "$199", "$49", "$199", "$49", "$199"]);
   const cards = html.match(/<article\b[\s\S]*?<\/article>/g) ?? [];
-  const tiers = ["Free", "Sales Team", "Sales Team + Agentic Growth Engine"];
+  const tiers = ["Free", "Sales Team", "Sales Team + Agentic Workforce"];
   assert.equal(cards.length, tiers.length);
   cards.forEach((card, index) => {
     assert.ok(card.includes(`<h2>${tiers[index]}</h2>`));
