@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import verticalConfig from "@/lib/vertical.config";
 import {
-  getUkFirmWithProfile,
+  getUkFirm,
   getUkTownBySlug,
   ukSlugify,
   TOWN_PAGE_MIN_FIRMS,
@@ -51,35 +51,22 @@ const TYPE_LABEL: Record<string, string> = {
   "private-unlimited": "Private Unlimited Company",
 };
 
-function cleanText(value: unknown): string {
-  return typeof value === "string" ? value.trim().replace(/[\u2013\u2014]/g, "-") : "";
-}
-
-function descriptionExcerpt(value?: string | null): string {
-  const text = cleanText(value).replace(/\s+/g, " ");
-  if (text.length <= 155) return text;
-
-  const end = text.lastIndexOf(" ", 152);
-  return text.slice(0, end > 0 ? end : 152) + "...";
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const firm = await getUkFirmWithProfile(slug);
+  const firm = await getUkFirm(slug);
   if (!firm) return { title: "Listing Not Found" };
-  const excerpt = descriptionExcerpt(firm.description);
   const override = firm.is_claimed ? getUkListingOverride(firm.id) : null;
   if (override) {
     return ukPageMetadata({
       title: `${firm.business_name} | ${override.categoryLabel} | DoINeedLegalAdvice`,
-      description: excerpt || override.description,
+      description: override.description,
       path: `/uk/directory/${slug}`,
     });
   }
   const where = [firm.town, firm.county].filter(Boolean).join(", ");
   return ukPageMetadata({
     title: `${firm.business_name} | Solicitors | DoINeedLegalAdvice`,
-    description: excerpt || `${firm.business_name} is a solicitor firm${
+    description: `${firm.business_name} is a solicitor firm${
       where ? ` in ${where}` : ""
     }, UK. View registered address, contact details, and claim this listing.`,
     path: `/uk/directory/${slug}`,
@@ -88,11 +75,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function UkFirmPage({ params }: Props) {
   const { slug } = await params;
-  const firm = await getUkFirmWithProfile(slug);
+  const firm = await getUkFirm(slug);
   if (!firm) notFound();
-
-  const description = cleanText(firm.description);
-  const services = Array.isArray(firm.services) ? firm.services.map(cleanText).filter(Boolean) : [];
 
   const override = firm.is_claimed ? getUkListingOverride(firm.id) : null;
   const countySlug = firm.county ? ukSlugify(firm.county) : null;
@@ -188,26 +172,6 @@ export default async function UkFirmPage({ params }: Props) {
               <p className="text-gray-500 mb-4">
                 {[firm.town, firm.county].filter(Boolean).join(", ")}
               </p>
-            )}
-
-            {description && (
-              <section className="border rounded-xl p-6 mb-6">
-                <h2 className="font-semibold text-gray-900 mb-3">About {firm.business_name}</h2>
-                <p className="whitespace-pre-line break-words leading-relaxed text-gray-700">{description}</p>
-              </section>
-            )}
-
-            {services.length > 0 && (
-              <section className="border rounded-xl p-6 mb-6">
-                <h2 className="font-semibold text-gray-900 mb-3">Services</h2>
-                <ul className="flex flex-wrap gap-2">
-                  {services.map((service, index) => (
-                    <li key={index} className="max-w-full break-words rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-800">
-                      {service}
-                    </li>
-                  ))}
-                </ul>
-              </section>
             )}
 
             <div className="bg-gray-100 rounded-xl p-8 text-center mb-8">
