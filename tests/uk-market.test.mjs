@@ -109,26 +109,61 @@ function checkPrices(html, currency, claim) {
   }
 }
 
-test("UK renders exactly three GBP cards and the US route retains its own pricing", async () => {
+test("UK renders exactly three USD cards and the US route retains its own pricing", async () => {
   const us = await page("/pricing");
   checkPrices(us, "$", "/claim");
   assert.match(us, /\$49\b/);
   assert.match(us, /\$199\b/);
   assert.doesNotMatch(us, /£|\/uk\/claim/);
   const uk = await page("/uk/pricing");
-  checkPrices(uk, "£", "/uk/claim");
+  checkPrices(uk, "$", "/uk/claim");
   const cards = [...uk.matchAll(/<article\b[^>]*data-pricing-card=[\s\S]*?<\/article>/g)].map(m => m[0]);
   assert.equal(cards.length, 3);
-  assert.deepEqual(uk.match(/£[\d,.]+/g), ["£0", "£49", "£199", "£49", "£199"]);
+  assert.deepEqual(uk.match(/\$[\d,.]+/g), ["$0", "$49", "$199", "$49", "$199"]);
+  assert.doesNotMatch(uk, /£|GBP/);
   for (const [i, card] of cards.entries()) {
     assert.match(card, /href="\/uk\/claim"[^>]*>Claim Your Free Listing<\/a>/);
     assert.equal(card.includes("7-day free trial included."), i > 0);
   }
+  const lines = html => [...html.matchAll(/<\/span><span>([^<]+)<\/span><\/li>/g)].map(m => m[1].replace(/&quot;/g, '"'));
+  assert.deepEqual(cards.map(lines), [
+    [
+      '"Claimed" badge - becomes "Reviews verified" once your Google rating loads',
+      "Contact info, hours, services displayed",
+      "Up to 3 photos",
+      "Star rating + Google review count",
+      "Customers call, email or visit you directly (no inquiry form)",
+      "Custom description and service area",
+    ],
+    [
+      "AI outreach to commercial businesses and associations: 1 researched opportunity a day, drafted for your approval. Nothing is sent without your OK.",
+      "Customer inquiries sent straight to your inbox",
+      "AI-powered outreach: auto-follow-ups to new inquiries",
+      "Customizable email sequences for your prospects",
+      "Monthly performance report delivered to your inbox",
+      "Priority listing placement in search results",
+      "Dedicated onboarding call to get you set up",
+      "Review highlights, a featured badge and a shareable listing link",
+      "Team inbox: assign and track leads across your team",
+      "A funnel with landing pages, built for you - keep your current website",
+    ],
+    [
+      "Everything in Sales Team, plus:",
+      "Agentic Growth Engine: AI nurtures every lead automatically",
+      "Smart re-engagement for cold prospects",
+      "Review request automation after job completion",
+      "Monthly growth analysis + recommendations call",
+      "First listing in category search - guaranteed top placement",
+      "All Sales Team features",
+      "Custom AI persona trained on your business",
+      "Direct integrations: Google Calendar, email, SMS",
+    ],
+  ]);
   assert.ok(uk.includes("Start free. Claim your listing, then upgrade from your dashboard when you are ready."));
-  assert.match(uk, /UK buyers pay £49 or £199 a month plus VAT/);
+  assert.match(uk, /UK buyers pay US\$49 or US\$199 a month plus VAT/);
   assert.ok(uk.includes("then upgrade from your owner dashboard"));
   assert.match(uk, /7-day free trial,\s*card required up front/);
-  assert.doesNotMatch(uk, /Leads Plus|Reviews Plus|Opening by request|USD|CAD|HST|\$\d|mailto:|[\u2013\u2014]|href="\/(?:claim|pricing|owner)/i);
+  assert.doesNotMatch(uk, /Leads Plus|Reviews Plus|Opening by request|CAD|HST|mailto:|[\u2013\u2014]|href="\/(?:claim|pricing|owner)/i);
   assert.match(await page("/uk/claim"), /href="\/uk\/kent"/);
 });
 
