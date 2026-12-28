@@ -4,5 +4,20 @@
       "path": "/api/cron/weekly-lead-digest",
       "schedule": "0 14 * * 1"
     }
+  ],
+  "headers": [
+    {
+      "source": "/sim-107/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self'"
+        }
+      ]
+    }
   ]
 }
