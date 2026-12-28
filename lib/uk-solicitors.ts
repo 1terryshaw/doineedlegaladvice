@@ -77,8 +77,6 @@ export function isUkJurisdiction(v: string | null | undefined): v is UkJurisdict
 export interface UkFirm {
   id: string;
   business_name: string;
-  description?: string | null;
-  services?: string[] | null;
   source: string;
   company_number: string | null;
   company_type: string | null;
@@ -115,8 +113,9 @@ export interface TownStat {
   firm_count: number;
 }
 
-// The served view supplies enriched contact details but omits these base table fields.
-const FIRM_COLS = "description, services";
+// description and services are not read: stored UK text is held until its business identity is checked, because some
+// of it may belong to other businesses. Restoring it needs a separate ruling.
+// Raw columns selected from uk_solicitors (mapped into UkFirm via mapFirm).
 const RAW_FIRM_COLS =
   "id, business_name, source, company_number, company_type, jurisdiction, regulator, regulator_id, address_line_1, address_line_2, locality, postal_code, region, county, town, website, email, phone, is_published, is_claimed, owner_email, created_at, updated_at";
 
@@ -276,23 +275,6 @@ export async function getUkAllTownHubs(minFirms = TOWN_PAGE_MIN_FIRMS): Promise<
 }
 
 // --- Firms (slug = uuid id) ---
-
-export async function getUkFirmWithProfile(id: string): Promise<UkFirm | null> {
-  const [firm, profile] = await Promise.all([
-    getUkFirm(id),
-    supabaseAdmin
-      .from(UK_TABLE)
-      .select(FIRM_COLS)
-      .eq("id", id)
-      .eq("is_published", true)
-      .maybeSingle(),
-  ]);
-  if (!firm) return null;
-  if (profile.error) {
-    console.error(`getUkFirm("${id}") profile error:`, profile.error.message);
-  }
-  return { ...firm, ...profile.data };
-}
 
 /** A single published firm by its uuid id. Null geo rows are never published. */
 export async function getUkFirm(id: string): Promise<UkFirm | null> {
