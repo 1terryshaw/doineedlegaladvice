@@ -3,7 +3,7 @@ import { ukPageMetadata } from "@/lib/uk-seo";
 
 export const metadata = ukPageMetadata({
   title: "UK Pricing Plans",
-  description: "Claim your UK law firm listing for free and compare monthly plans in GBP.",
+  description: "Claim your UK law firm listing for free and compare monthly plans in USD.",
   path: "/uk/pricing",
 });
 
