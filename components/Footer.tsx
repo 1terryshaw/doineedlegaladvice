@@ -1,5 +1,7 @@
 import MarketFooterLink from "@/components/MarketFooterLink";
 import Link from "next/link";
+import SimulatorFooterLink from "@/components/sim107/SimulatorFooterLink";
+import { SIM107, simHref } from "@/lib/sim107";
 import verticalConfig from "@/lib/vertical.config";
 import { REGIONS } from "@/lib/constants";
 import LegalDisclaimer from "@/components/LegalDisclaimer";
@@ -17,6 +19,7 @@ export default function Footer() {
           <div className="min-w-0">
             <h3 className="text-white font-bold text-lg mb-4 break-words">{verticalConfig.name}</h3>
             <p className="text-sm"><FooterTagline /></p>
+            <SimulatorFooterLink href={simHref("footer")} label={SIM107.anchor} />
           </div>
           <div>
             <h4 className="text-white font-semibold mb-4">Regions</h4>

@@ -3,6 +3,8 @@ import "./globals.css";
 import verticalConfig from "@/lib/vertical.config";
 import { SITE_URL, OG_DEFAULT_IMAGE } from "@/lib/seo";
 import Header from "@/components/Header";
+import SimulatorMeasure from "@/components/sim107/SimulatorMeasure";
+import { simMeasureOn } from "@/lib/sim107";
 import Footer from "@/components/Footer";
 import Disclaimer from "@/components/Disclaimer";
 import OrgJsonLd from "@/components/OrgJsonLd";
@@ -52,6 +54,7 @@ export default function RootLayout({
         <BotIdClient protect={LANE_PROTECTED_ROUTES.map((r) => ({ path: r.path, method: r.method }))} />
       </head>
       <body className="min-h-screen flex flex-col font-sans">
+        {simMeasureOn() && <SimulatorMeasure />}
         <OrgJsonLd />
         <Disclaimer />
         <Header />

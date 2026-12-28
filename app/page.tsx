@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import verticalConfig from "@/lib/vertical.config";
+import SimulatorCard from "@/components/sim107/SimulatorCard";
 import TriageChat from "@/components/TriageChat";
 import LegalNavigator from "@/components/LegalNavigator"; // TDL #1402
 import { freeformLegalChatEnabled } from "@/lib/legal-chat-gate";
@@ -107,6 +108,11 @@ export default async function HomePage() {
           <SearchBar variant="directory" />
         </div>
       </section>
+
+      {/* Business simulator pilot: owner challenge directly below the consumer search section. */}
+      <div className="px-4 py-10">
+        <SimulatorCard />
+      </div>
 
       {/* FAQs */}
       {verticalConfig.faqs && verticalConfig.faqs.length > 0 && (
