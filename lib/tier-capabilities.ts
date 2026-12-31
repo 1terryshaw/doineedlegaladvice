@@ -116,6 +116,13 @@ export function can(
   capability: Capability
 ): boolean {
   if (!tier) return false;
+  // Match the owner's paid public features without opening unrelated capabilities.
+  // Keep this directory's own restrictions (including neutral placement on health sites).
+  if (tier === "sales_team" || tier === "agentic" || tier === "leads_plus") {
+    if (capability === "reviews_display" || capability === "featured" || capability === "leads_plus") {
+      return TIER_CAPABILITIES.reviews_plus[capability] === true;
+    }
+  }
   const resolved = TIER_ALIASES[tier] || tier;
   const caps = TIER_CAPABILITIES[resolved as TierSlug];
   if (!caps) return false;
@@ -130,6 +137,7 @@ export function getEffectiveTier(
   listing: { tier?: string | null; subscription_tier?: string | null }
 ): string {
   const sub = listing.subscription_tier;
+  if (listing.tier === "payment_error_review" || sub === "payment_error_review") return "payment_error_review";
   if (sub && sub !== "free") return sub;
   return listing.tier || "free";
 }

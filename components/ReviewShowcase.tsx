@@ -23,7 +23,7 @@ export default async function ReviewShowcase({
     return (
       <div className="flex items-center gap-2 text-sm">
         <span className="text-yellow-500">{'★'.repeat(Math.round(fallbackRating))}</span>
-        <span className="text-gray-600">{fallbackRating.toFixed(1)} ({fallbackCount} reviews)</span>
+        <span className="text-gray-600">{Number(fallbackRating).toFixed(1)} ({fallbackCount} {Number(fallbackCount) === 1 ? 'review' : 'reviews'})</span>
       </div>
     );
   }
@@ -44,10 +44,11 @@ export default async function ReviewShowcase({
   // Legacy pre-#594 rows are kept as a forensic record but must not render once expired.
   if (!cache || !cache.top_reviews || cache.top_reviews.length === 0 ||
       (cache.expires_at && new Date(cache.expires_at) < new Date())) {
+    if (!(Number(fallbackRating) > 0 && Number(fallbackCount) > 0)) return null;
     return (
       <div className="flex items-center gap-2 text-sm">
-        <span className="text-yellow-500">{'★'.repeat(Math.round(fallbackRating || 5))}</span>
-        <span className="text-gray-600">{(fallbackRating || 5).toFixed(1)} ({fallbackCount || 0} reviews)</span>
+        <span className="text-yellow-500">{'★'.repeat(Math.round(Number(fallbackRating)))}</span>
+        <span className="text-gray-600">{Number(fallbackRating).toFixed(1)} ({fallbackCount} {Number(fallbackCount) === 1 ? 'review' : 'reviews'})</span>
       </div>
     );
   }
@@ -61,17 +62,19 @@ export default async function ReviewShowcase({
         <div className="flex items-center gap-2">
           <span className="text-yellow-500 text-lg">{'★'.repeat(Math.round(cache.rating))}</span>
           <span className="font-bold text-lg">{Number(cache.rating).toFixed(1)}</span>
-          <span className="text-gray-600">({cache.user_ratings_total} reviews on Google)</span>
+          <span className="text-gray-600">({cache.user_ratings_total} {Number(cache.user_ratings_total) === 1 ? 'review' : 'reviews'} on Google)</span>
         </div>
       </div>
 
       {/* Review cards */}
       <div className="space-y-3">
-        {reviews.map((r: { text: string; author_name: string; relative_time: string }, i: number) => (
+        {reviews.map((r: { text: string; author_name: string; relative_time: string; author_url?: string | null }, i: number) => (
           <div key={i} className="border-l-4 border-yellow-400 pl-3 py-1">
             <p className="text-sm text-gray-800 italic">&ldquo;{r.text}&rdquo;</p>
             <p className="text-xs text-gray-500 mt-1">
-              &mdash; {r.author_name}, {r.relative_time}
+              &mdash; {r.author_url?.startsWith('https://www.google.com/maps/') ? (
+                <a className="underline" href={r.author_url} target="_blank" rel="noopener noreferrer">{r.author_name}</a>
+              ) : r.author_name}{r.relative_time ? ', ' + r.relative_time : ''}
             </p>
           </div>
         ))}
